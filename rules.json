@@ -1,0 +1,50 @@
+{
+  "rules": [
+    {
+      "name": "aws-access-key",
+      "severity": "high",
+      "pattern": "AKIA[0-9A-Z]{16}"
+    },
+    {
+      "name": "github-token",
+      "severity": "high",
+      "pattern": "gh[pousr]_[A-Za-z0-9]{36,}"
+    },
+    {
+      "name": "google-api-key",
+      "severity": "high",
+      "pattern": "AIza[0-9A-Za-z_\\-]{35}"
+    },
+    {
+      "name": "stripe-secret-key",
+      "severity": "high",
+      "pattern": "sk_live_[0-9a-zA-Z]{24,}"
+    },
+    {
+      "name": "slack-token",
+      "severity": "high",
+      "pattern": "xox[baprs]-[0-9A-Za-z\\-]{10,}"
+    },
+    {
+      "name": "private-key",
+      "severity": "high",
+      "pattern": "-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"
+    },
+    {
+      "name": "jwt",
+      "severity": "medium",
+      "pattern": "eyJ[A-Za-z0-9_\\-]+\\.[A-Za-z0-9_\\-]+\\.[A-Za-z0-9_\\-]+"
+    },
+    {
+      "name": "generic-password",
+      "severity": "medium",
+      "capture": 1,
+      "pattern": "(?i)(?:password|passwd|pwd|secret|api[_-]?key|token)\\s*[:=]\\s*[\"']([^\"']{6,})[\"']"
+    },
+    {
+      "name": "url-with-credentials",
+      "severity": "medium",
+      "pattern": "[a-zA-Z][a-zA-Z0-9+.-]*://[^/\\s:]+:[^/\\s@]+@"
+    }
+  ]
+}

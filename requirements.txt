@@ -1,0 +1,1 @@
+# No external dependencies. Only the Python standard library is used.
